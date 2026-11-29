@@ -86,7 +86,5 @@ require __DIR__ . '/../includes/header.php';
         </label>
         <button class="button button-dark" type="submit">Sign in</button>
     </form>
-
-    <p class="muted">New here? <a class="text-link" href="<?= e(app_url('public/register.php')) ?>">Create an account</a>.</p>
 </section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

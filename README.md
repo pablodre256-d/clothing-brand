@@ -117,7 +117,7 @@ Initial administrator setup:
 - New orders reserve their selected stock when submitted. Canceling an unpaid GCash, COD, or PayMongo order returns that reserved quantity to inventory. A PayMongo payment arriving after cancellation is recorded for manual review; the order stays cancelled.
 - PayMongo checkout is disabled until both the API key and webhook secret are configured.
 - Customers can track order status with their order number. Shipped orders show an explicitly labeled illustrative courier animation; it is not connected to a courier or GPS and does not show real streets or distance. The delivery map opens only on request; opening it shares the saved delivery address with Google Maps.
-- Customers must create an account or sign in before browsing products or using the cart and checkout. Orders are associated with the signed-in customer account. Order tracking by order number remains available. The My Purchases page has been removed from the storefront.
+- Customers must create an account or sign in before browsing products, using the cart and checkout, or tracking orders. Signed-out visitors see no shop navigation. Orders are associated with the signed-in customer account. The My Purchases page has been removed from the storefront.
 
 ## Shared hosting deployment
 
@@ -150,9 +150,9 @@ The project root is the web root: `index.php` loads the storefront from `/public
 - **Catalog:** Browse products; search by name; filter by category; open a detail page; verify sizes, price, image placeholder, and stock status.
 - **Cart:** Add different sizes; update quantities; remove a line; verify totals; try a quantity above stock; confirm the cart survives page navigation.
 - **Checkout:** Submit missing/invalid name, phone, email, and address; confirm validation; place a GCash order with a transaction reference and a COD order. When PayMongo credentials are configured, complete a test-mode hosted checkout.
-- **Customer purchase history:** Open the legacy `public/my-purchases.php` URL and confirm it redirects to the shop. Verify order tracking remains available.
-- **Customer accounts:** Verify signed-out visitors are redirected to account creation before the shop, can register with a valid name, email, and 12+ character password, and can sign in/out. Confirm duplicate emails are rejected and signed-in details carry into checkout.
-- **Order tracking:** Move an order to Shipped and verify the clearly labeled demo marker animates; confirm other statuses do not imply a real courier location.
+- **Customer purchase history:** Open the legacy `public/my-purchases.php` URL and confirm it redirects to the shop. Verify order tracking is available after signing in.
+- **Customer accounts:** Verify signed-out visitors see account creation without shop navigation, can register with a valid name, email, and 12+ character password, and can sign in/out. Confirm duplicate emails are rejected and signed-in details carry into checkout.
+- **Order tracking:** Verify signed-out visitors are redirected to account creation. After sign-in, move an order to Shipped and verify the clearly labeled demo marker animates; confirm other statuses do not imply a real courier location.
 - **GCash payment:** Confirm the order stays Pending until an admin verifies the real transfer; verify a customer reference alone does not mark it paid.
 - **Cash on Delivery:** Move a pending COD order through Processing and Shipped; record payment after cash collection; confirm the order can then be completed.
 - **PayMongo:** Confirm checkout is disabled without credentials; with test credentials and a public HTTPS webhook, verify that a matching signed paid event marks the order Paid and mismatched or wrong-mode events do not.

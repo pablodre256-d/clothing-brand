@@ -1,8 +1,10 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/customer-auth.php';
 require_once __DIR__ . '/../config/database.php';
+
+require_customer();
 
 header('Cache-Control: private, no-store');
 

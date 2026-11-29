@@ -8,6 +8,8 @@ require_once __DIR__ . '/csrf.php';
 $pageTitle = isset($pageTitle) && is_string($pageTitle) ? $pageTitle : 'Clothes Online';
 $flash = get_flash();
 $customer = current_customer();
+$currentPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
+$isAccountPage = in_array($currentPage, ['register.php', 'customer-login.php'], true);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -22,21 +24,22 @@ $customer = current_customer();
 <header class="site-header">
     <div class="container header-content">
         <a class="brand" href="<?= e(app_url('public/index.php')) ?>">Clothes Online</a>
-        <nav aria-label="Main navigation">
-            <a href="<?= e(app_url('public/index.php')) ?>">Shop</a>
-            <a href="<?= e(app_url('public/cart.php')) ?>">Cart</a>
-            <a href="<?= e(app_url('public/track-order.php')) ?>">Track order</a>
-            <?php if ($customer !== null): ?>
+        <?php if ($customer !== null): ?>
+            <nav aria-label="Main navigation">
+                <a href="<?= e(app_url('public/index.php')) ?>">Shop</a>
+                <a href="<?= e(app_url('public/cart.php')) ?>">Cart</a>
+                <a href="<?= e(app_url('public/track-order.php')) ?>">Track order</a>
                 <span>Hi, <?= e($customer['name']) ?></span>
                 <form method="post" action="<?= e(app_url('public/logout.php')) ?>">
                     <?= csrf_field() ?>
                     <button class="header-link-button" type="submit">Sign out</button>
                 </form>
-            <?php else: ?>
+            </nav>
+        <?php elseif (!$isAccountPage): ?>
+            <nav aria-label="Account navigation">
                 <a href="<?= e(app_url('public/customer-login.php')) ?>">Sign in</a>
-                <a href="<?= e(app_url('public/register.php')) ?>">Create account</a>
-            <?php endif; ?>
-        </nav>
+            </nav>
+        <?php endif; ?>
     </div>
 </header>
 <main class="container">

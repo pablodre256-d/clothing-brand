@@ -42,7 +42,7 @@ function current_customer(): ?array
 function require_customer(): void
 {
     if (current_customer() === null) {
-        set_flash('error', 'Create an account or sign in to browse the shop.');
+        set_flash('error', 'Create an account to browse the shop.');
         header('Location: ' . app_url('public/register.php'), true, 303);
         exit;
     }
