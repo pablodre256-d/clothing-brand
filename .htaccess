@@ -1,4 +1,5 @@
 Options -Indexes
+DirectoryIndex index.php
 <FilesMatch "^(schema\.sql|README\.md|\.gitignore|\.env)$">
     Require all denied
 </FilesMatch>

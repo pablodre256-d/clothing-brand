@@ -184,7 +184,7 @@ INSERT INTO categories (id, name, slug, description) VALUES
     (5, 'Accessories', 'accessories', 'Finishing touches for your outfit.')
 ON DUPLICATE KEY UPDATE
     name = VALUES(name),
-    image_path = VALUES(image_path);
+    description = VALUES(description);
 
 INSERT INTO products (id, category_id, name, slug, description, price, image_path) VALUES
     (1, 1, 'Classic Cotton Tee', 'classic-cotton-tee', 'A soft, breathable cotton tee for daily wear.', 499.00, 'uploads/products/classic-cotton-tee.jpg'),
