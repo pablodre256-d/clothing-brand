@@ -1,9 +1,11 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/customer-auth.php';
 require_once __DIR__ . '/../includes/csrf.php';
 require_once __DIR__ . '/../config/database.php';
+
+require_customer();
 
 start_app_session();
 if (!isset($_SESSION['cart']) || !is_array($_SESSION['cart'])) {

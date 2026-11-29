@@ -8,6 +8,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/paymongo.php';
 
 start_app_session();
+require_customer();
 $customerAccountId = current_customer_account_id();
 $paymongoConfigured = false;
 try {

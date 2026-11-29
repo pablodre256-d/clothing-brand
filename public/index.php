@@ -1,8 +1,10 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/customer-auth.php';
 require_once __DIR__ . '/../config/database.php';
+
+require_customer();
 
 $search = isset($_GET['q']) && is_string($_GET['q']) ? trim(substr($_GET['q'], 0, 100)) : '';
 $categorySlug = isset($_GET['category']) && is_string($_GET['category'])

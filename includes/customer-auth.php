@@ -37,6 +37,18 @@ function current_customer(): ?array
 }
 
 /**
+ * Require a customer account before accessing the shop.
+ */
+function require_customer(): void
+{
+    if (current_customer() === null) {
+        set_flash('error', 'Create an account or sign in to browse the shop.');
+        header('Location: ' . app_url('public/register.php'), true, 303);
+        exit;
+    }
+}
+
+/**
  * Start a customer session and rotate its ID to prevent session fixation.
  */
 function authenticate_customer(int $customerId, string $name, string $email): void
