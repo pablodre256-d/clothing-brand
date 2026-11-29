@@ -68,7 +68,7 @@ require __DIR__ . '/../includes/header.php';
 <section class="admin-login-card">
     <p class="eyebrow">Your account</p>
     <h1>Sign in</h1>
-    <p class="muted">Sign in to link your orders to your account. Guest checkout is still available.</p>
+    <p class="muted">Sign in to browse the shop and keep your future orders linked to your account.</p>
 
     <?php if ($errorMessage !== ''): ?>
         <div class="flash-message flash-error" role="alert"><?= e($errorMessage) ?></div>
