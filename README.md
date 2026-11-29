@@ -8,6 +8,7 @@ A PHP 8+ and MySQL clothing store with GCash QR, Cash on Delivery, and PayMongo 
 clothes-online-ordering/
 ├── .gitignore
 ├── .htaccess
+├── index.php
 ├── README.md
 ├── schema.sql
 ├── config/
@@ -125,7 +126,7 @@ Initial administrator setup:
 5. Include the store's QR image at `public/assets/images/gcash-qr.jpg`, and verify that the admin can confirm payments.
 6. Change the seeded administrator password and test the storefront, admin, image upload, GCash verification, and COD flow before sharing the site.
 
-The project is served under `/public` for the storefront and `/admin` for management. Keep the project root as the web root only when the host enforces the included access rules.
+The project root is the web root: `index.php` loads the storefront from `/public`, and management remains under `/admin`. Set `APP_BASE_URL` to the domain root (for example, `https://your-domain.example`), and ensure the host honors the included access rules.
 
 ### PayMongo setup
 
