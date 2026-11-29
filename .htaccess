@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(schema\.sql|README\.md|\.gitignore|\.env)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title">
+  <title id="title">Product image coming soon</title>
+  <rect width="800" height="1000" fill="#eeece6"/>
+  <path d="M288 270h224l112 100-68 88-56-45v296H300V413l-56 45-68-88 112-100Z" fill="#d2cec4"/>
+  <text x="400" y="790" fill="#716f68" font-family="Arial, sans-serif" font-size="28" text-anchor="middle">Product image coming soon</text>
+</svg>
