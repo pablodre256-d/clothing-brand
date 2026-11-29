@@ -75,9 +75,9 @@ foreach ($checkoutLines as &$line) {
 unset($line);
 
 $form = [
-    'full_name' => '',
+    'full_name' => $customerAccountId === null ? '' : (current_customer()['name'] ?? ''),
     'phone' => '',
-    'email' => '',
+    'email' => $customerAccountId === null ? '' : (current_customer()['email'] ?? ''),
     'address' => '',
 ];
 $errorMessage = '';

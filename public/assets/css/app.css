@@ -69,6 +69,20 @@ a {
     text-decoration: none;
 }
 
+.header-content nav form {
+    margin: 0;
+}
+
+.header-link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
 .flash-message {
     margin: 18px 0;
     padding: 12px 14px;
