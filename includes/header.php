@@ -18,7 +18,7 @@ $isAccountPage = in_array($currentPage, ['register.php', 'customer-login.php'], 
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Shop comfortable, everyday clothing online.">
     <title><?= e($pageTitle) ?> | Clothes Online</title>
-    <link rel="stylesheet" href="<?= e(app_url('public/assets/css/app.css?v=20261129-customer-accounts')) ?>">
+    <link rel="stylesheet" href="<?= e(app_url('public/assets/css/app.css?v=20261129-header-alignment')) ?>">
 </head>
 <body>
 <header class="site-header">

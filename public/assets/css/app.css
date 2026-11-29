@@ -60,6 +60,7 @@ a {
 
 .header-content nav {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 18px;
@@ -70,10 +71,16 @@ a {
 }
 
 .header-content nav form {
+    display: flex;
+    align-items: center;
     margin: 0;
 }
 
 .header-link-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
     padding: 0;
     border: 0;
     background: none;
