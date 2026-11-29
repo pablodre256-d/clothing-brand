@@ -103,5 +103,7 @@ require __DIR__ . '/../includes/header.php';
         </label>
         <button class="button button-dark" type="submit">Create account</button>
     </form>
+
+    <p class="muted">Already have an account? <a class="text-link" href="<?= e(app_url('public/customer-login.php')) ?>">Sign in</a>.</p>
 </section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

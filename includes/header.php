@@ -29,7 +29,6 @@ $isAccountPage = in_array($currentPage, ['register.php', 'customer-login.php'], 
                 <a href="<?= e(app_url('public/index.php')) ?>">Shop</a>
                 <a href="<?= e(app_url('public/cart.php')) ?>">Cart</a>
                 <a href="<?= e(app_url('public/track-order.php')) ?>">Track order</a>
-                <span>Hi, <?= e($customer['name']) ?></span>
                 <form method="post" action="<?= e(app_url('public/logout.php')) ?>">
                     <?= csrf_field() ?>
                     <button class="header-link-button" type="submit">Sign out</button>
